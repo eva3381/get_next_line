@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: evafletefolgueira <evafletefolgueira@st    +#+  +:+       +#+        */
+/*   By: evaflete <evaflete@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/18 14:49:15 by evafletefol       #+#    #+#             */
-/*   Updated: 2025/10/18 15:14:34 by evafletefol      ###   ########.fr       */
+/*   Updated: 2025/10/20 13:39:42 by evaflete         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,14 +56,35 @@ char	*ft_strchr(char *s, int c)
 ** Se libera s1 (el "stash" anterior) después de copiarlo.
 ** Esto permite concatenar el nuevo bloque leído al contenido previo.
 */
-char	*ft_strjoin(char *s1, char *s2)
+
+static char	*ft_strjoin_aux(char *s1, char *s2, char *res)
 {
-	char	*res;
 	size_t	i;
 	size_t	j;
 
+	i = 0;
+	while (s1[i])
+	{
+		res[i] = s1[i];
+		i++;
+	}
+	j = 0;
+	while (s2[j])
+	{
+		res[i] = s2[j];
+		i++;
+		j++;
+	}
+	res[i] = '\0';
+	return (res);
+}
+
+char	*ft_strjoin(char *s1, char *s2)
+{
+	char	*res;
+
 	if (!s1 && !s2)
-		return (0);
+		return (NULL);
 	if (!s1)
 	{
 		s1 = (char *)malloc(1);
@@ -74,16 +95,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	res = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!res)
 		return (free(s1), NULL);
-	i = 0;
-	while (s1[i])
-	{
-		res[i] = s1[i];
-		i++;
-	}
-	j = 0;
-	while (s2[j])
-		res[i++] = s2[j++];
-	res[i] = '\0';
+	res = ft_strjoin_aux(s1, s2, res);
 	free(s1);
 	return (res);
 }
@@ -120,4 +132,3 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 	res[i] = '\0';
 	return (res);
 }
-

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: evafletefolgueira <evafletefolgueira@st    +#+  +:+       +#+         #
+#    By: evaflete <evaflete@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/18 14:00:00 by <tu_login>        #+#    #+#              #
-#    Updated: 2025/10/18 14:58:17 by evafletefol      ###   ########.fr        #
+#    Updated: 2025/10/20 13:11:11 by evaflete         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 

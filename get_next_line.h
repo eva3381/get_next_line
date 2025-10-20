@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: evafletefolgueira <evafletefolgueira@st    +#+  +:+       +#+        */
+/*   By: evaflete <evaflete@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/18 14:48:49 by evafletefol       #+#    #+#             */
-/*   Updated: 2025/10/18 14:59:53 by evafletefol      ###   ########.fr       */
+/*   Updated: 2025/10/20 13:10:59 by evaflete         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

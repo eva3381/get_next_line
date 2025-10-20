@@ -3,42 +3,48 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: evafletefolgueira <evafletefolgueira@st    +#+  +:+       +#+        */
+/*   By: evaflete <evaflete@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/18 14:49:40 by evafletefol       #+#    #+#             */
-/*   Updated: 2025/10/18 15:14:08 by evafletefol      ###   ########.fr       */
+/*   Updated: 2025/10/20 14:05:42 by evaflete         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*ft_read(int fd, char *stash)
+static char	*ft_loop(int fd, char *buf, char *stash)
 {
-	char	*buf;
 	ssize_t	rbytes;
 
-	buf = malloc(BUFFER_SIZE + 1);
-	if (!buf)
-		return (free(stash), NULL);
 	rbytes = 1;
 	while (!ft_strchr(stash, '\n') && rbytes > 0)
 	{
 		rbytes = read(fd, buf, BUFFER_SIZE);
 		if (rbytes < 0)
-			return (free(buf), free(stash), NULL);
+			return (free(stash), NULL);
 		if (rbytes == 0)
 			break ;
 		buf[rbytes] = '\0';
 		stash = ft_strjoin(stash, buf);
 		if (!stash)
-			return (free(buf), NULL);
+			return (NULL);
 	}
+	return (stash);
+}
+
+static char	*ft_read(int fd, char *stash)
+{
+	char	*buf;
+
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	buf = malloc(BUFFER_SIZE + 1);
+	if (!buf)
+		return (free(stash), NULL);
+	stash = ft_loop(fd, buf, stash);
 	free(buf);
-	if (stash && !*stash)
-	{
-		free(stash);
-		stash = NULL;
-	}
+	if (!stash || !*stash)
+		return (free(stash), NULL);
 	return (stash);
 }
 
@@ -102,8 +108,6 @@ char	*get_next_line(int fd)
 	}
 	return (line);
 }
-
-
 
 // int main(void)
 // {
