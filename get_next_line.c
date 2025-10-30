@@ -6,7 +6,7 @@
 /*   By: evaflete <evaflete@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/18 14:49:40 by evafletefol       #+#    #+#             */
-/*   Updated: 2025/10/20 14:05:42 by evaflete         ###   ########.fr       */
+/*   Updated: 2025/10/30 18:23:20 by evaflete         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,17 +108,3 @@ char	*get_next_line(int fd)
 	}
 	return (line);
 }
-
-// int main(void)
-// {
-// 	int fd = open("archivo.txt", O_RDONLY);
-// 	char *line;
-
-// 	while ((line = get_next_line(fd)))
-// 	{
-// 		printf("%s", line);
-// 		free(line);
-// 	}
-// 	close(fd);
-// 	return (0);
-// }

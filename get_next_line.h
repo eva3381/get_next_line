@@ -6,7 +6,7 @@
 /*   By: evaflete <evaflete@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/18 14:48:49 by evafletefol       #+#    #+#             */
-/*   Updated: 2025/10/20 13:10:59 by evaflete         ###   ########.fr       */
+/*   Updated: 2025/10/20 14:12:56 by evaflete         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,18 +16,10 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-/*
-** BUFFER_SIZE define cuántos bytes se leen de cada vez con read().
-** Si el evaluador no define este valor al compilar, usamos 42 por defecto.
-*/
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif
 
-/*
-** Prototipos de las funciones necesarias.
-** No se permite usar libft, así que reescribimos las auxiliares aquí.
-*/
 char	*get_next_line(int fd);
 char	*ft_strjoin(char *s1, char *s2);
 char	*ft_strchr(char *s, int c);

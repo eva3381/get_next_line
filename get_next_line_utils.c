@@ -6,16 +6,12 @@
 /*   By: evaflete <evaflete@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/18 14:49:15 by evafletefol       #+#    #+#             */
-/*   Updated: 2025/10/20 13:39:42 by evaflete         ###   ########.fr       */
+/*   Updated: 2025/10/28 17:10:39 by evaflete         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-/*
-** Devuelve la longitud de una cadena.
-** Si el puntero es nulo, devuelve 0 para evitar segfault.
-*/
 size_t	ft_strlen(char *s)
 {
 	size_t	i;
@@ -28,11 +24,6 @@ size_t	ft_strlen(char *s)
 	return (i);
 }
 
-/*
-** Busca el carácter c dentro de la cadena s.
-** Devuelve un puntero a la primera aparición o NULL si no se encuentra.
-** Usamos esto para saber si ya se leyó un salto de línea '\n'.
-*/
 char	*ft_strchr(char *s, int c)
 {
 	int	i;
@@ -50,12 +41,6 @@ char	*ft_strchr(char *s, int c)
 		return ((char *)&s[i]);
 	return (0);
 }
-
-/*
-** Une dos cadenas de texto en una nueva cadena.
-** Se libera s1 (el "stash" anterior) después de copiarlo.
-** Esto permite concatenar el nuevo bloque leído al contenido previo.
-*/
 
 static char	*ft_strjoin_aux(char *s1, char *s2, char *res)
 {
@@ -83,8 +68,6 @@ char	*ft_strjoin(char *s1, char *s2)
 {
 	char	*res;
 
-	if (!s1 && !s2)
-		return (NULL);
 	if (!s1)
 	{
 		s1 = (char *)malloc(1);
@@ -100,10 +83,6 @@ char	*ft_strjoin(char *s1, char *s2)
 	return (res);
 }
 
-/*
-** Crea una subcadena desde 'start' con longitud 'len'.
-** Si el inicio supera la longitud total, devuelve una cadena vacía.
-*/
 char	*ft_substr(char *s, unsigned int start, size_t len)
 {
 	char	*res;
@@ -132,3 +111,20 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 	res[i] = '\0';
 	return (res);
 }
+
+// #include <fcntl.h> 
+// #include <stdio.h>
+
+// int main(void)
+// {
+// 	int fd = open("archivo.txt", O_RDONLY);
+// 	char *line;
+
+// 	while ((line = get_next_line(fd)))
+// 	{
+// 		printf("%s", line);
+// 		free(line);
+// 	}
+// 	close(fd);
+// 	return (0);
+// }
